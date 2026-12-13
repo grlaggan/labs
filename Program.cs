@@ -1,4 +1,7 @@
-﻿using System;
+﻿using education_sharp.Lab7_2;
+using education_sharp.Lab8;
+using education_sharp.Lab8.Disciplines;
+using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
@@ -29,7 +32,7 @@ public static class Program
 
         try
         {
-            ExecuteLab6_2();
+            ExecuteLab9();
         }
         catch (Exception e)
         {
@@ -182,5 +185,51 @@ public static class Program
     private static void ExecuteLab6_2()
     {
         new ArenaGame().Start();
+    }
+
+    private static void ExecuteLab7_2()
+    {
+        var cli = new SamokatCli();
+        cli.Start();
+    }
+
+    private static void ExecuteLab8()
+    {
+        Discipline[] disciplines =
+        [
+            ProgrammingDiscipline.Create("Программирование", 75),
+            HistoryDiscipline.Create("История", practiceCount: 3, passingScore: 70),
+            MathematicalAnalysisDiscipline.Create("Математический анализ")
+        ];
+
+        var anna = Student.Create("Анна", "Иванова");
+        anna.SetPracticeCount(disciplines[0], 5);
+        anna.SetPracticeCount(disciplines[1], 3);
+        anna.SetFinalTestScore(disciplines[1], 84);
+        anna.SetFinalTestScore(disciplines[2], 81);
+
+        var ivan = Student.Create("Иван", "Петров");
+        ivan.SetPracticeCount(disciplines[0], 4);
+        ivan.SetPracticeCount(disciplines[1], 2);
+        ivan.SetFinalTestScore(disciplines[1], 65);
+        ivan.SetFinalTestScore(disciplines[2], 68);
+
+        List<Student> students = [anna, ivan];
+
+        foreach (var student in students)
+        {
+            Console.WriteLine($"Отчёт для студента: {student.FullName}");
+            foreach (var discipline in disciplines)
+            {
+                Console.WriteLine($"{discipline.Name}: {discipline.Check(student)}");
+            }
+
+            Console.WriteLine();
+        }
+    }
+
+    private static void ExecuteLab9()
+    {
+        education_sharp.Lab9.Lab9Runner.Run();
     }
 }
